@@ -302,7 +302,7 @@
 <script>
 (function() {
   const params = new URLSearchParams(window.location.search);
-  const code   = params.get('code');
+  const code   = params.get('requestToken') || params.get('request_token') || params.get('code');
   const error  = params.get('error');
   const token  = params.get('access_token'); // in case proxy forwards token directly
 
@@ -332,7 +332,7 @@
     // Raw code received — need proxy to exchange it
     // Show pending, then call local proxy
     show('state-pending');
-    fetch(`http://localhost:5000/hdfc/callback?code=${encodeURIComponent(code)}`)
+    fetch(`http://localhost:5000/hdfc/callback?requestToken=${encodeURIComponent(code)}`)
       .then(r => r.json())
       .then(data => {
         const t = data.access_token || data.data?.access_token;
